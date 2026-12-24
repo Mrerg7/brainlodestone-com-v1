@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import StructuredData from '../components/StructuredData.astro';
-import { CF_IMAGES, getCanonicalUrl, SITE } from '../lib/site';
+import { getCanonicalUrl, SITE } from '../lib/site';
 
 interface Props {
 	title?: string;
@@ -14,7 +14,7 @@ const {
 } = Astro.props;
 
 const canonical = getCanonicalUrl(Astro.url.pathname);
-const ogImage = CF_IMAGES.hero;
+const ogImage = `${SITE.url}/images/brainlodestone-crystal.webp`;
 const ogImageWidth = 1366;
 const ogImageHeight = 745;
 const published = '2026-06-01';

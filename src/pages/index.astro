@@ -7,7 +7,7 @@ import Icon from '../components/Icon.astro';
 import Brandmark from '../components/Brandmark.astro';
 import FieldMotif from '../components/FieldMotif.astro';
 import { getCollection } from 'astro:content';
-import { CF_IMAGES, PRICE, SALES_EMAIL } from '../lib/site';
+import { CF_IMAGES, SALES_EMAIL } from '../lib/site';
 
 const marketStats = (await getCollection('marketStats')).sort(
 	(a, b) => a.data.order - b.data.order,
@@ -25,11 +25,11 @@ const faqs = (await getCollection('faqs')).sort(
 const steps = [
 	{
 		title: 'Send an inquiry',
-		body: `Tell us your intended use and timeline. We reply within 24 hours with confirmation that ${PRICE.display} is still available and the exact next step.`,
+		body: 'Email your offer and intended use to sales@desertrich.com. Serious offers considered — we reply directly to confirm next steps.',
 	},
 	{
 		title: 'Fund escrow',
-		body: 'Escrow.com opens a secure transaction. Your payment is held by a licensed third party — the seller cannot touch it, and you are not exposed.',
+		body: 'An escrow provider chosen by buyer and seller opens a secure transaction. Payment is held until the domain transfer is verified in your registrar account.',
 	},
 	{
 		title: 'Take ownership',
@@ -266,7 +266,7 @@ const iconMap = {
 					<div class="text-brass-400 text-xs font-semibold tracking-[2px]">HOW TO ACQUIRE</div>
 					<h2 class="text-4xl md:text-5xl font-editorial tracking-tight mt-2">Three steps. No brokers, no auctions.</h2>
 					<p class="mt-4 text-lg text-ink-300">
-						<strong class="text-white">List price: {PRICE.display} USD.</strong>
+						<strong class="text-white">Serious offers considered.</strong>
 						You deal directly with the owner, every dollar moves through escrow, and you never
 						lose control of your funds or the domain mid-transfer.
 					</p>
@@ -287,7 +287,7 @@ const iconMap = {
 				</ol>
 
 				<div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-ink-400">
-					<span class="flex items-center gap-x-2"><Icon name="lock" class="w-4 h-4 text-brass-400" /> Escrow.com protected</span>
+					<span class="flex items-center gap-x-2"><Icon name="lock" class="w-4 h-4 text-brass-400" /> Mutual escrow transfer</span>
 					<span class="flex items-center gap-x-2"><Icon name="check" class="w-4 h-4 text-brass-400" /> Flexible payment terms</span>
 					<span class="flex items-center gap-x-2"><Icon name="check" class="w-4 h-4 text-brass-400" /> Confidential, direct-with-owner</span>
 				</div>
@@ -337,7 +337,7 @@ const iconMap = {
 				<div class="inline-block px-4 py-1 rounded-full bg-brass-400/10 text-brass-400 text-xs font-semibold tracking-widest mb-4">SECURE YOUR POSITION</div>
 				<h2 class="text-4xl md:text-5xl font-editorial tracking-tight">Ready to own brainlodestone.com?</h2>
 				<p class="mt-4 text-lg text-ink-300">
-					List price <strong class="text-white font-semibold">{PRICE.display} USD</strong>.
+					<strong class="text-white font-semibold">Serious offers considered.</strong>
 					Flexible payment options and a seamless escrow-protected transfer — we reply to every
 					serious inquiry within 24 hours.
 				</p>
@@ -345,67 +345,32 @@ const iconMap = {
 
 			<div class="relative max-w-[620px] mx-auto">
 				<div class="glass rounded-2xl p-8 md:p-10 border border-ink-700">
-					<form id="inquiry-form" class="space-y-5">
-						<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-							<div>
-								<label class="block text-xs font-medium tracking-wider text-ink-400 mb-1.5" for="full-name">FULL NAME</label>
-								<input type="text" id="full-name" name="name" required autocomplete="name" maxlength="120"
-									class="w-full bg-ink-900 border border-ink-700 focus:border-brass-500 rounded-2xl px-5 py-3.5 text-sm placeholder:text-ink-500 outline-none transition-colors text-white" />
-							</div>
-							<div>
-								<label class="block text-xs font-medium tracking-wider text-ink-400 mb-1.5" for="email">EMAIL ADDRESS</label>
-								<input type="email" id="email" name="email" required autocomplete="email" maxlength="254"
-									class="w-full bg-ink-900 border border-ink-700 focus:border-brass-500 rounded-2xl px-5 py-3.5 text-sm placeholder:text-ink-500 outline-none transition-colors text-white" />
-							</div>
-						</div>
-
-						<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-							<div>
-								<label class="block text-xs font-medium tracking-wider text-ink-400 mb-1.5" for="phone">PHONE (OPTIONAL)</label>
-								<input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="40"
-									class="w-full bg-ink-900 border border-ink-700 focus:border-brass-500 rounded-2xl px-5 py-3.5 text-sm placeholder:text-ink-500 outline-none transition-colors text-white" />
-							</div>
-							<div>
-								<label class="block text-xs font-medium tracking-wider text-ink-400 mb-1.5" for="intended-use">INTENDED USE</label>
-								<select id="intended-use" name="use" required
-									class="w-full bg-ink-900 border border-ink-700 focus:border-brass-500 rounded-2xl px-5 py-3.5 text-sm text-white outline-none transition-colors">
-									<option value="">Select category...</option>
-									<option value="TMS / Mental Health Clinic">TMS / Mental Health Clinic Network</option>
-									<option value="Neurotechnology / Device Company">Neurotechnology or Medical Device Company</option>
-									<option value="Digital Health Platform">Digital Health or Telehealth Platform</option>
-									<option value="Research / Academic / Nonprofit">Research, Academic, or Nonprofit</option>
-									<option value="Investment / Domain Portfolio">Investment or Domain Portfolio</option>
-									<option value="Other">Other / Not Disclosed</option>
-								</select>
-							</div>
-						</div>
-
-						<div>
-							<label class="block text-xs font-medium tracking-wider text-ink-400 mb-1.5" for="message">MESSAGE OR QUESTIONS</label>
-							<textarea id="message" name="message" rows="3" maxlength="4000" placeholder="Tell us about your vision for brainlodestone.com..."
-								class="w-full resize-y bg-ink-900 border border-ink-700 focus:border-brass-500 rounded-2xl px-5 py-4 text-sm placeholder:text-ink-500 outline-none transition-colors text-white"></textarea>
-						</div>
-
-						<!-- Honeypot: hidden from humans, attractive to bots. -->
-						<div class="hidden" aria-hidden="true">
-							<label for="website">Website</label>
-							<input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
-						</div>
-
-						<p id="form-error" role="alert" aria-live="polite"
-							class="hidden rounded-2xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200"></p>
-
-						<button type="submit"
-							class="w-full mt-2 flex items-center justify-center gap-x-3 bg-white hover:bg-ink-100 active:bg-ink-200 transition-all text-ink-900 font-semibold text-base py-4 rounded-2xl shadow-inner">
-							<span>Submit Inquiry</span>
-							<Icon name="mail" class="w-5 h-5" />
-						</button>
-
-						<p class="text-center text-xs text-ink-500 pt-1">
-							Strictly confidential • We respond within 24 hours •
-							<a href={`mailto:${SALES_EMAIL}`} class="text-brass-400 hover:text-brass-300 underline underline-offset-4">or email us directly</a>
+					<div class="space-y-6 text-center py-2">
+						<p class="text-xs font-semibold uppercase tracking-[2.4px] text-brass-400">
+							Domain For Sale • Serious Offers Considered
 						</p>
-					</form>
+						<h3 class="font-editorial text-2xl sm:text-3xl text-white">
+							Submit an offer directly by email
+						</h3>
+						<p class="text-sm text-ink-300 max-w-md mx-auto leading-relaxed">
+							Email your offer (USD) and intended use to <span class="font-mono text-brass-300">sales@desertrich.com</span>. No forms or personal data are stored on this site.
+						</p>
+						<div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+							<a
+								href="mailto:sales@desertrich.com?subject=Offer%3A%20brainlodestone.com"
+								class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-gradient-to-r from-brass-300 to-brass-500 text-ink-950 font-semibold text-base hover:brightness-110 transition-all"
+							>
+								Email an Offer
+							</a>
+							<button
+								type="button"
+								id="copy-sales-email"
+								class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-4 rounded-full border border-white/25 text-sm font-medium text-white hover:bg-white/5 transition-all"
+							>
+								Copy sales@desertrich.com
+							</button>
+						</div>
+					</div>
 
 					<!-- Success State -->
 					<div id="form-success" class="hidden text-center py-8">
@@ -424,7 +389,7 @@ const iconMap = {
 
 				<div class="text-center mt-6 text-xs text-ink-500 flex items-center justify-center gap-x-2">
 					<Icon name="lock" class="w-4 h-4" />
-					<span>Secure escrow via Escrow.com or preferred provider • Full transparency • Flexible terms available</span>
+					<span>Transfer through an escrow provider chosen by buyer and seller • Serious offers considered • Domain-only sale</span>
 				</div>
 			</div>
 		</section>
@@ -446,7 +411,7 @@ const iconMap = {
 		<div class="flex items-center gap-4 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
 			<div class="min-w-0">
 				<div class="text-[10px] font-medium uppercase tracking-[0.15em] text-ink-400">List price</div>
-				<div class="font-mono text-lg font-semibold leading-tight text-brass-300">{PRICE.display}</div>
+				<div class="text-sm font-semibold leading-tight text-brass-300">Serious offers considered</div>
 			</div>
 			<a
 				href="#acquire"
@@ -459,108 +424,12 @@ const iconMap = {
 </BaseLayout>
 
 <script>
-	import { INQUIRY_ENDPOINT } from '../lib/site';
-
-	const SPINNER = `<span class="flex items-center justify-center gap-x-2"><svg class="animate-spin w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><span>Sending…</span></span>`;
-
-	function fieldValue(id: string): string {
-		return (document.getElementById(id) as HTMLInputElement | null)?.value ?? '';
-	}
-
-	function initForm() {
-		const form = document.getElementById('inquiry-form') as HTMLFormElement | null;
-		const successState = document.getElementById('form-success') as HTMLElement | null;
-		const errorState = document.getElementById('form-error') as HTMLElement | null;
-		if (!form || !successState) return;
-
-		const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-		const defaultLabel = submitBtn?.innerHTML ?? '';
-
-		form.addEventListener('submit', async (event) => {
-			event.preventDefault();
-			errorState?.classList.add('hidden');
-			if (!submitBtn) return;
-
-			submitBtn.disabled = true;
-			submitBtn.innerHTML = SPINNER;
-
-			try {
-				const response = await fetch(INQUIRY_ENDPOINT, {
-					method: 'POST',
-					headers: { 'content-type': 'application/json' },
-					body: JSON.stringify({
-						name: fieldValue('full-name'),
-						email: fieldValue('email'),
-						phone: fieldValue('phone'),
-						use: fieldValue('intended-use'),
-						message: fieldValue('message'),
-						website: fieldValue('website'),
-					}),
-				});
-				const data = (await response.json().catch(() => ({}))) as {
-					ok?: boolean;
-					error?: string;
-				};
-
-				if (!response.ok || !data.ok) {
-					throw new Error(data.error || 'Something went wrong. Please email us directly.');
-				}
-
-				form.classList.add('hidden');
-				successState.classList.remove('hidden');
-			} catch (error) {
-				const message =
-					error instanceof Error
-						? error.message
-						: 'Something went wrong. Please email us directly.';
-				if (errorState) {
-					errorState.textContent = message;
-					errorState.classList.remove('hidden');
-				}
-				submitBtn.disabled = false;
-				submitBtn.innerHTML = defaultLabel;
-			}
-		});
-
-		document.querySelector('[data-reset-form]')?.addEventListener('click', () => {
-			successState.classList.add('hidden');
-			form.classList.remove('hidden');
-			form.reset();
-			if (submitBtn) {
-				submitBtn.disabled = false;
-				submitBtn.innerHTML = defaultLabel;
-			}
-		});
-	}
-
-	function initSmoothScroll() {
-		document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-			anchor.addEventListener('click', function (this: HTMLAnchorElement, e: Event) {
-				const href = this.getAttribute('href');
-				if (!href || href === '#') return;
-				const targetElement = document.getElementById(href.substring(1));
-				if (!targetElement) return;
-				e.preventDefault();
-				const navHeight = 80;
-				const offsetPosition =
-					targetElement.getBoundingClientRect().top + window.scrollY - navHeight;
-				window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
-			});
-		});
-	}
-
-	function initMobileCta() {
-		const bar = document.getElementById('mobile-cta');
-		const acquire = document.getElementById('acquire');
-		if (!bar || !acquire || !('IntersectionObserver' in window)) return;
-		const observer = new IntersectionObserver(
-			([entry]) => bar.classList.toggle('translate-y-full', entry.isIntersecting),
-			{ threshold: 0.12 },
-		);
-		observer.observe(acquire);
-	}
-
-	initForm();
-	initSmoothScroll();
-	initMobileCta();
+	const copyBtn = document.getElementById('copy-sales-email');
+	copyBtn?.addEventListener('click', async () => {
+		try {
+			await navigator.clipboard.writeText('sales@desertrich.com');
+			copyBtn.textContent = 'Copied sales@desertrich.com';
+			setTimeout(() => { copyBtn.textContent = 'Copy sales@desertrich.com'; }, 2500);
+		} catch {}
+	});
 </script>

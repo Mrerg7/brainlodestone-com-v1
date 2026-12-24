@@ -5,18 +5,13 @@ export const SITE = {
 	title: 'brainlodestone.com — Premium TMS & Neurotech Domain For Sale',
 	tagline: 'The definitive digital address for the future of brain stimulation.',
 	description:
-		'brainlodestone.com is a premium .com domain for sale — built for TMS clinics, neurotech and brain-stimulation brands. Escrow-protected transfer, flexible terms.',
+		'brainlodestone.com is a memorable .com domain name for sale for TMS clinics, neurotechnology, and brain-stimulation brands. Serious offers considered.',
 	locale: 'en_US',
 	year: 2026,
 } as const;
 
 export const SALES_EMAIL = 'sales@desertrich.com';
 
-export const PRICE = {
-	amount: 100000,
-	currency: 'USD',
-	display: '$100,000',
-} as const;
 
 export const INQUIRY_ENDPOINT = '/api/inquiry';
 
@@ -51,7 +46,7 @@ export function acquisitionMailto(subject?: string, body?: string): string {
 	return `mailto:${SALES_EMAIL}${query ? `?${query}` : ''}`;
 }
 
-export const DEFAULT_MAIL_SUBJECT = 'brainlodestone.com — Domain Acquisition Inquiry';
+export const DEFAULT_MAIL_SUBJECT = 'Offer: brainlodestone.com';
 
 export const DEFAULT_MAIL_BODY = `Hello,
 
